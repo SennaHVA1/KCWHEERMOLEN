@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KC Wheermolen — Kindcentrum voor onderwijs & opvang in Purmerend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ══════════════════════════════════════════════════════
+       RESET + VARIABELEN
+    ══════════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blauw:        #2AADE4;
+      --blauw-dark:   #1882B0;
+      --blauw-licht:  #E6F5FB;
+      --oranje:       #F7941D;
+      --oranje-dark:  #D97D10;
+      --oranje-licht: #FEF2E0;
+      --groen:        #8DC63F;
+      --groen-dark:   #6A9A28;
+      --groen-licht:  #EDF7D6;
+      --navy:         #1B3A54;
+      --navy-zacht:   #2C5270;
+      --tekst:        #2E4B61;
+      --tekst-zacht:  #5C7D94;
+      --creme:        #FDF8F3;
+      --lichtgrijs:   #F4F8FB;
+      --wit:          #FFFFFF;
+
+      --font-display: 'DM Serif Display', Georgia, serif;
+      --font-body:    'Nunito', system-ui, sans-serif;
+
+      --r-s:  12px;
+      --r-m:  20px;
+      --r-l:  32px;
+      --r-xl: 48px;
+
+      --sh-s:  0 2px 12px rgba(27,58,84,.06);
+      --sh-m:  0 8px 32px rgba(27,58,84,.11);
+      --sh-l:  0 20px 60px rgba(27,58,84,.15);
+      --sh-b:  0 8px 30px rgba(42,173,228,.28);
+      --sh-o:  0 8px 30px rgba(247,148,29,.30);
+    }
+    html  { scroll-behavior: smooth; }
+    body  {
+      font-family: var(--font-body);
+      color: var(--tekst);
+      background: var(--wit);
+      line-height: 1.72;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a   { color: inherit; text-decoration: none; }
+
+    /* ══════════════════════════════════════════════════════
+       UTILITIES
+    ══════════════════════════════════════════════════════ */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .tag {
+      display: inline-block;
+      font-size: .73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      padding: .32rem .9rem;
+      border-radius: 50px;
+    }
+    .tag-b { background: var(--blauw-licht); color: var(--blauw-dark); }
+    .tag-o { background: var(--oranje-licht); color: var(--oranje-dark); }
+    .tag-g { background: var(--groen-licht);  color: var(--groen-dark); }
+    .tag-w { background: rgba(255,255,255,.18); color: var(--wit); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .82rem 2rem;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: .94rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: none;
+      transition: transform .18s, box-shadow .18s, background .18s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-oranje {
+      background: var(--oranje);
+      color: var(--wit);
+      box-shadow: var(--sh-o);
+    }
+    .btn-oranje:hover { background: var(--oranje-dark); box-shadow: 0 10px 36px rgba(247,148,29,.42); }
+    .btn-outline {
+      background: transparent;
+      color: var(--blauw);
+      border: 2.5px solid var(--blauw);
+    }
+    .btn-outline:hover { background: var(--blauw); color: var(--wit); }
+    .btn-wit {
+      background: var(--wit);
+      color: var(--navy);
+      box-shadow: var(--sh-m);
+    }
+    .btn-wit:hover { background: var(--lichtgrijs); }
+
+    /* Scroll-reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+
+    /* Wave dividers */
+    .wave { line-height: 0; display: block; }
+    .wave svg { display: block; width: 100%; }
+
+    /* ══════════════════════════════════════════════════════
+       HEADER
+    ══════════════════════════════════════════════════════ */
+    .header {
+      position: sticky;
+      top: 0; z-index: 300;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(42,173,228,.1);
+      box-shadow: 0 2px 20px rgba(27,58,84,.06);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: .6rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .header-logo img { height: 155px; display: block; width: auto; }
+
+    /* Voorkom dat ankerlinks achter de sticky header verdwijnen */
+    #over-ons, #pijlers, #praktisch, #rondleiding {
+      scroll-margin-top: 175px;
+    }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .header-nav a {
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--navy);
+      transition: color .15s;
+      position: relative;
+    }
+    .header-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 2px;
+      background: var(--blauw);
+      transform: scaleX(0);
+      transition: transform .2s;
+      border-radius: 2px;
+    }
+    .header-nav a:hover { color: var(--blauw); }
+    .header-nav a:hover::after { transform: scaleX(1); }
+
+    /* ══════════════════════════════════════════════════════
+       HERO
+    ══════════════════════════════════════════════════════ */
+    .hero {
+      background: var(--creme);
+      position: relative;
+      overflow: hidden;
+      padding: 0;
+    }
+    /* Dot texture background */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(42,173,228,.12) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    /* Large background blob */
+    .hero-bg-circle {
+      position: absolute;
+      top: -200px; right: -150px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(42,173,228,.07) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-bg-circle-2 {
+      position: absolute;
+      bottom: 0; left: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(141,198,63,.07) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5.5rem 2rem 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: flex-end;
+    }
+    .hero-content { padding-bottom: 5.5rem; }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: 1.6rem;
+    }
+    .hero-line {
+      width: 32px; height: 2px;
+      background: var(--oranje); border-radius: 2px;
+    }
+    .hero-eyebrow span {
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--tekst-zacht);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      color: var(--navy);
+      line-height: 1.12;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--blauw);
+    }
+    .hero h1 .h1-oranje {
+      color: var(--oranje);
+      font-style: normal;
+    }
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--tekst);
+      opacity: .85;
+      max-width: 460px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-acties {
+      display: flex;
+      gap: .85rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 3rem;
+    }
+    .hero-meta {
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
+    }
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      font-size: .88rem;
+      color: var(--tekst);
+    }
+    .meta-pil {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      background: var(--wit);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--sh-s);
+      flex-shrink: 0;
+      color: var(--blauw);
+    }
+
+    /* Hero visual */
+    .hero-visual {
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
+      position: relative;
+    }
+    .hero-img-wrap {
+      width: 100%; max-width: 510px;
+      position: relative;
+    }
+    .hero-blob-frame {
+      border-radius: 58% 42% 62% 38% / 48% 56% 44% 52%;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      box-shadow: 0 32px 80px rgba(42,173,228,.22), 0 8px 24px rgba(27,58,84,.12);
+      animation: blobMorph 8s ease-in-out infinite;
+    }
+    @keyframes blobMorph {
+      0%   { border-radius: 58% 42% 62% 38% / 48% 56% 44% 52%; }
+      33%  { border-radius: 44% 56% 48% 52% / 60% 40% 62% 38%; }
+      66%  { border-radius: 52% 48% 38% 62% / 44% 58% 42% 56%; }
+      100% { border-radius: 58% 42% 62% 38% / 48% 56% 44% 52%; }
+    }
+    .hero-blob-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transform: scale(1.04);
+    }
+
+    /* Floating info card */
+    .hero-card {
+      position: absolute;
+      bottom: 2.5rem; left: -2rem;
+      background: var(--wit);
+      border-radius: var(--r-m);
+      padding: 1.1rem 1.5rem;
+      box-shadow: var(--sh-l);
+      min-width: 170px;
+      animation: floatCard 4s ease-in-out infinite;
+    }
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-6px); }
+    }
+    .hero-card .hc-num {
+      font-family: var(--font-display);
+      font-size: 2.1rem;
+      color: var(--blauw);
+      line-height: 1;
+    }
+    .hero-card .hc-label {
+      font-size: .75rem;
+      font-weight: 700;
+      color: var(--tekst-zacht);
+      margin-top: .15rem;
+    }
+
+    /* Top-right accent blob */
+    .hero-accent-tag {
+      position: absolute;
+      top: 1.5rem; right: 0;
+      background: var(--groen);
+      color: var(--wit);
+      font-size: .78rem;
+      font-weight: 800;
+      padding: .55rem 1.1rem;
+      border-radius: 50px 0 0 50px;
+      box-shadow: 0 4px 16px rgba(141,198,63,.35);
+      letter-spacing: .03em;
+      display: flex; align-items: center; gap: .4rem;
+    }
+
+    /* ══════════════════════════════════════════════════════
+       OVER ONS
+    ══════════════════════════════════════════════════════ */
+    .over-ons {
+      padding: clamp(4rem,8vw,6.5rem) 0;
+      background: var(--wit);
+    }
+    .over-ons-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .sectie-kop { margin-bottom: 2rem; }
+    .sectie-kop h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+      color: var(--navy);
+      line-height: 1.18;
+      margin-top: .6rem;
+      margin-bottom: 1rem;
+    }
+    .sectie-kop h2 em {
+      font-style: italic;
+      color: var(--blauw);
+    }
+    .sectie-kop p {
+      font-size: 1.03rem;
+      color: var(--tekst-zacht);
+      max-width: 560px;
+    }
+
+    .ons-tekst p { margin-bottom: 1rem; font-size: .98rem; }
+    .ons-tekst strong { color: var(--navy); }
+    .ons-tekst em { color: var(--blauw-dark); font-style: normal; font-weight: 700; }
+
+    .waarden-chips {
+      display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.8rem;
+    }
+    .chip {
+      padding: .38rem .9rem;
+      border-radius: 50px;
+      font-size: .8rem;
+      font-weight: 800;
+    }
+    .chip-b { background: var(--blauw-licht);  color: var(--blauw-dark); }
+    .chip-o { background: var(--oranje-licht); color: var(--oranje-dark); }
+    .chip-g { background: var(--groen-licht);  color: var(--groen-dark); }
+
+    /* Visual side */
+    .ons-visueel { position: relative; }
+    .ons-foto {
+      border-radius: 24px 60px 24px 60px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      box-shadow: var(--sh-l);
+    }
+    .ons-foto img { width: 100%; height: 100%; object-fit: cover; }
+    .ons-badge-jaar {
+      position: absolute;
+      bottom: -1.5rem; right: -1rem;
+      background: var(--oranje);
+      color: var(--wit);
+      border-radius: var(--r-m);
+      padding: 1rem 1.5rem;
+      font-weight: 900;
+      box-shadow: var(--sh-o);
+      text-align: center;
+      line-height: 1.1;
+    }
+    .ons-badge-jaar .b-year { font-family: var(--font-display); font-size: 1.8rem; display: block; }
+    .ons-badge-jaar .b-label { font-size: .72rem; opacity: .85; text-transform: uppercase; letter-spacing: .07em; }
+    .ons-badge-tijd {
+      position: absolute;
+      top: -1rem; left: -1rem;
+      background: var(--groen);
+      color: var(--wit);
+      border-radius: var(--r-s);
+      padding: .65rem 1.1rem;
+      font-size: .8rem;
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(141,198,63,.35);
+      display: flex; align-items: center; gap: .4rem;
+    }
+
+    /* ══════════════════════════════════════════════════════
+       PIJLERS
+    ══════════════════════════════════════════════════════ */
+    .pijlers {
+      background: var(--navy);
+      padding: clamp(4rem,8vw,6.5rem) 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .pijlers::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 12% 60%, rgba(42,173,228,.13) 0%, transparent 42%),
+        radial-gradient(circle at 88% 25%, rgba(247,148,29,.09) 0%, transparent 38%),
+        radial-gradient(circle at 55% 88%, rgba(141,198,63,.07) 0%, transparent 35%);
+      pointer-events: none;
+    }
+    .pijlers .sectie-kop h2 { color: var(--wit); }
+    .pijlers .sectie-kop h2 em { color: var(--blauw); }
+    .pijlers .sectie-kop p { color: rgba(255,255,255,.6); }
+
+    .pijlers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      position: relative; z-index: 1;
+    }
+    .pijler {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: var(--r-l);
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background .25s, transform .25s, border-color .25s;
+      cursor: default;
+    }
+    .pijler:hover {
+      background: rgba(255,255,255,.1);
+      transform: translateY(-6px);
+      border-color: rgba(255,255,255,.18);
+    }
+    .pijler::after {
+      content: attr(data-num);
+      position: absolute;
+      bottom: -20px; right: 1.5rem;
+      font-family: var(--font-display);
+      font-size: 7rem;
+      color: rgba(255,255,255,.04);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+    .pijler-icon {
+      width: 58px; height: 58px;
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.6rem;
+    }
+    .pijler-icon svg { display: block; flex-shrink: 0; }
+    .pi-b { background: rgba(42,173,228,.22); color: var(--blauw); }
+    .pi-o { background: rgba(247,148,29,.22); color: var(--oranje); }
+    .pi-g { background: rgba(141,198,63,.22); color: var(--groen); }
+    .pijler-sub {
+      font-size: .72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-bottom: .6rem;
+    }
+    .pijler-sub-b { color: var(--blauw); }
+    .pijler-sub-o { color: var(--oranje); }
+    .pijler-sub-g { color: var(--groen); }
+    .pijler h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--wit);
+      margin-bottom: .75rem;
+    }
+    .pijler p { color: rgba(255,255,255,.6); font-size: .93rem; line-height: 1.72; }
+
+    /* ══════════════════════════════════════════════════════
+       PRAKTISCH
+    ══════════════════════════════════════════════════════ */
+    .praktisch {
+      padding: clamp(4rem,8vw,6.5rem) 0;
+      background: var(--lichtgrijs);
+    }
+    .praktisch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .prak-blok {
+      background: var(--wit);
+      border-radius: var(--r-l);
+      padding: 2.5rem;
+      box-shadow: var(--sh-s);
+      position: relative;
+      overflow: hidden;
+    }
+    .prak-blok::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; right: -40px;
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      opacity: .07;
+      pointer-events: none;
+    }
+    .prak-blok.school::after { background: var(--blauw); }
+    .prak-blok.locatie::after { background: var(--groen); }
+
+    .prak-header {
+      display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.8rem;
+    }
+    .prak-icon {
+      width: 52px; height: 52px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .pi-blauw-licht { background: var(--blauw-licht); color: var(--blauw-dark); }
+    .pi-groen-licht  { background: var(--groen-licht); color: var(--groen-dark); }
+
+    .prak-blok h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem; color: var(--navy); margin-bottom: .2rem;
+    }
+    .prak-blok .lead { font-size: .85rem; color: var(--tekst-zacht); }
+
+    .info-lijst { list-style: none; }
+    .info-item {
+      display: flex; align-items: flex-start; gap: .85rem;
+      padding: .65rem 0;
+      border-bottom: 1px solid var(--lichtgrijs);
+      font-size: .92rem;
+    }
+    .info-item:last-child { border-bottom: none; }
+    .info-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      margin-top: .58rem; flex-shrink: 0;
+    }
+    .id-b { background: var(--blauw); }
+    .id-o { background: var(--oranje); }
+    .id-g { background: var(--groen); }
+    .id-n { background: var(--navy); }
+
+    .prak-foto {
+      margin-top: 1.75rem;
+      border-radius: var(--r-m);
+      overflow: hidden;
+      aspect-ratio: 16/9;
+    }
+    .prak-foto img { width: 100%; height: 100%; object-fit: cover; }
+
+    .kaart-map {
+      margin-top: 1.75rem;
+      border-radius: var(--r-m);
+      overflow: hidden;
+      height: 200px;
+      background: var(--blauw-licht);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: .5rem;
+    }
+    .kaart-map span { font-size: 2.2rem; }
+    .kaart-map strong { font-size: .9rem; color: var(--navy); font-weight: 800; }
+    .kaart-map a {
+      font-size: .82rem;
+      color: var(--blauw);
+      font-weight: 700;
+    }
+    .kaart-map a:hover { text-decoration: underline; }
+
+    /* ══════════════════════════════════════════════════════
+       CITATEN
+    ══════════════════════════════════════════════════════ */
+    .citaten {
+      padding: clamp(4rem,8vw,6.5rem) 0;
+      background: linear-gradient(155deg, #FEF7EC 0%, #EDF7D6 100%);
+      position: relative; overflow: hidden;
+    }
+    .citaten::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(247,148,29,.08) 0%, transparent 70%);
+      border-radius: 50%; pointer-events: none;
+    }
+
+    .citaten-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+      position: relative; z-index: 1;
+    }
+    .citaat {
+      background: var(--wit);
+      border-radius: var(--r-l);
+      padding: 2.5rem;
+      box-shadow: var(--sh-m);
+      position: relative;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .citaat:hover { transform: translateY(-4px); box-shadow: var(--sh-l); }
+    .citaat::before {
+      content: '\201C';
+      position: absolute; top: -.4rem; left: 1.75rem;
+      font-family: Georgia, serif;
+      font-size: 6rem; color: var(--blauw); opacity: .13;
+      line-height: 1.1; pointer-events: none;
+    }
+    .citaat blockquote {
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--tekst);
+      line-height: 1.78;
+      margin-bottom: 1.75rem;
+      padding-top: .4rem;
+    }
+    .citaat-by { display: flex; align-items: center; gap: .9rem; }
+    .citaat-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.15rem; color: var(--wit); flex-shrink: 0;
+    }
+    .ca-b { background: linear-gradient(135deg, var(--blauw), var(--blauw-dark)); }
+    .ca-o { background: linear-gradient(135deg, var(--oranje), var(--oranje-dark)); }
+    .citaat-naam { font-weight: 800; font-size: .9rem; color: var(--navy); }
+    .citaat-rol  { font-size: .8rem; color: var(--tekst-zacht); margin-top: .1rem; }
+    .sterren { color: var(--oranje); font-size: .85rem; margin-bottom: .25rem; }
+
+    /* ══════════════════════════════════════════════════════
+       FORMULIER
+    ══════════════════════════════════════════════════════ */
+    .formulier-sectie {
+      padding: clamp(4rem,8vw,6.5rem) 0;
+      background: var(--wit);
+    }
+    .formulier-wrapper {
+      background: var(--blauw-licht);
+      border-radius: var(--r-xl);
+      padding: clamp(2.5rem,5vw,4rem);
+      position: relative; overflow: hidden;
+    }
+    .formulier-wrapper::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 300px; height: 300px;
+      background: rgba(42,173,228,.14); border-radius: 50%;
+      pointer-events: none;
+    }
+    .formulier-wrapper::after {
+      content: '';
+      position: absolute; bottom: -60px; left: 6%;
+      width: 220px; height: 220px;
+      background: rgba(141,198,63,.1); border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .form-intro {
+      background: var(--wit);
+      border-left: 4px solid var(--blauw);
+      border-radius: 0 var(--r-s) var(--r-s) 0;
+      padding: 1.1rem 1.5rem;
+      margin-bottom: 1.5rem;
+      font-size: .93rem; color: var(--tekst);
+      position: relative; z-index: 1;
+    }
+    .wachtlijst-box {
+      background: #FFF7E5;
+      border: 1.5px solid var(--oranje);
+      border-radius: var(--r-m);
+      padding: 1.2rem 1.6rem;
+      margin-bottom: 2.5rem;
+      position: relative; z-index: 1;
+    }
+    .wl-kop {
+      display: flex; align-items: center; gap: .5rem;
+      font-weight: 900; font-size: .9rem; color: #B55C08;
+      margin-bottom: .5rem;
+    }
+    .wachtlijst-box p { font-size: .88rem; color: #8A4608; line-height: 1.65; }
+
+    /* Form layout */
+    .form-raster {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      position: relative; z-index: 1;
+    }
+    .fg-vol { grid-column: 1 / -1; }
+
+    .form-veld { display: flex; flex-direction: column; gap: .38rem; }
+    .form-veld label {
+      font-size: .86rem; font-weight: 800; color: var(--navy);
+    }
+    .form-veld label .ster { color: var(--oranje); }
+
+    .form-veld input[type="text"],
+    .form-veld input[type="email"],
+    .form-veld input[type="tel"],
+    .form-veld select,
+    .form-veld textarea {
+      padding: .72rem 1rem;
+      border: 2px solid rgba(42,173,228,.22);
+      border-radius: var(--r-s);
+      font-size: .92rem;
+      font-family: var(--font-body);
+      background: var(--wit);
+      color: var(--tekst);
+      transition: border-color .18s, box-shadow .18s;
+      width: 100%;
+    }
+    .form-veld input:focus,
+    .form-veld select:focus,
+    .form-veld textarea:focus {
+      outline: none;
+      border-color: var(--blauw);
+      box-shadow: 0 0 0 3px rgba(42,173,228,.16);
+    }
+    .form-veld input.fout,
+    .form-veld select.fout,
+    .form-veld textarea.fout {
+      border-color: #E04848;
+      box-shadow: 0 0 0 3px rgba(224,72,72,.12);
+    }
+    .form-veld textarea { min-height: 110px; resize: vertical; }
+
+    .gebdat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.4fr;
+      gap: .65rem;
+    }
+
+    /* Custom radio options */
+    .radio-rij { display: flex; gap: .7rem; flex-wrap: wrap; }
+    .radio-kolom { display: flex; flex-direction: column; gap: .55rem; }
+
+    .radio-opt {
+      display: flex; align-items: center; gap: .65rem;
+      padding: .7rem 1.1rem;
+      background: var(--wit);
+      border: 2px solid rgba(42,173,228,.2);
+      border-radius: 11px;
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+      font-size: .9rem;
+      color: var(--tekst);
+      user-select: none;
+    }
+    .radio-opt:has(input:checked) {
+      border-color: var(--blauw);
+      background: rgba(42,173,228,.06);
+    }
+    .radio-opt.fout-radio { border-color: #E04848; }
+    .radio-opt input[type="radio"] {
+      accent-color: var(--blauw);
+      width: 16px; height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .radio-opt span { cursor: pointer; }
+
+    /* Form actions */
+    .form-acties {
+      display: flex; gap: 1rem; margin-top: 2rem;
+      position: relative; z-index: 1;
+    }
+    .btn-verstuur {
+      background: var(--oranje); color: var(--wit);
+      border: none; padding: .92rem 2.5rem;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: .96rem; font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--sh-o);
+      transition: background .15s, transform .15s, box-shadow .15s;
+    }
+    .btn-verstuur:hover {
+      background: var(--oranje-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 36px rgba(247,148,29,.42);
+    }
+    .btn-herstellen {
+      background: transparent; color: var(--blauw-dark);
+      border: 2.5px solid var(--blauw);
+      padding: .88rem 2rem; border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: .9rem; font-weight: 800; cursor: pointer;
+      transition: all .15s;
+    }
+    .btn-herstellen:hover { background: var(--blauw); color: var(--wit); }
+
+    /* Success state */
+    .form-success {
+      display: none;
+      background: var(--groen-licht);
+      border: 2px solid var(--groen);
+      border-radius: var(--r-l);
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative; z-index: 1;
+      margin-top: 1.5rem;
+    }
+    .form-success .sc-icon { margin-bottom: 1rem; display: flex; justify-content: center; }
+    .form-success h3 {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      color: #3A6614;
+      margin-bottom: .6rem;
+    }
+    .form-success p { color: #507A18; font-size: .97rem; }
+    .form-success .btn-opnieuw {
+      margin-top: 1.5rem;
+      display: inline-block;
+      background: var(--groen);
+      color: var(--wit);
+      padding: .75rem 2rem;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: .9rem;
+      cursor: pointer;
+      border: none;
+      font-family: var(--font-body);
+      transition: background .15s;
+    }
+    .form-success .btn-opnieuw:hover { background: var(--groen-dark); }
+
+    /* ══════════════════════════════════════════════════════
+       CONTACT
+    ══════════════════════════════════════════════════════ */
+    .contact {
+      background: linear-gradient(140deg, var(--blauw) 0%, var(--blauw-dark) 100%);
+      padding: clamp(4rem,8vw,6.5rem) 0;
+      position: relative; overflow: hidden;
+    }
+    .contact::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 10% 55%, rgba(255,255,255,.09) 0%, transparent 42%),
+        radial-gradient(circle at 90% 25%, rgba(255,255,255,.07) 0%, transparent 38%);
+      pointer-events: none;
+    }
+    .contact-kop {
+      text-align: center; margin-bottom: 3.5rem;
+      position: relative; z-index: 1;
+    }
+    .contact-kop h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem,3.5vw,2.8rem);
+      color: var(--wit);
+      margin-bottom: .8rem;
+    }
+    .contact-kop p { color: rgba(255,255,255,.75); font-size: 1.05rem; }
+    .contact-kaarten {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; max-width: 860px; margin: 0 auto;
+      position: relative; z-index: 1;
+    }
+    .ck {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: var(--r-l);
+      padding: 2rem 1.5rem; text-align: center;
+      transition: background .2s, transform .2s;
+    }
+    .ck:hover { background: rgba(255,255,255,.2); transform: translateY(-4px); }
+    .ck-icon { margin-bottom: .75rem; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.88); }
+    .ck h4 {
+      font-size: .73rem; text-transform: uppercase;
+      letter-spacing: .1em; color: rgba(255,255,255,.62);
+      margin-bottom: .5rem; font-weight: 800;
+    }
+    .ck p { font-size: .93rem; font-weight: 700; color: var(--wit); line-height: 1.5; }
+    .ck a { color: var(--wit); }
+    .ck a:hover { text-decoration: underline; }
+
+    /* ══════════════════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════════════════ */
+    footer {
+      background: var(--navy);
+      padding: 3rem 2rem 2rem;
+    }
+    .footer-rij {
+      max-width: 1120px; margin: 0 auto;
+      display: flex; justify-content: space-between;
+      align-items: flex-start; gap: 2.5rem; flex-wrap: wrap;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      margin-bottom: 2rem;
+    }
+    .footer-logo {
+      display: inline-block;
+      background: var(--wit);
+      border-radius: 12px;
+      padding: 8px 14px;
+      margin-bottom: .75rem;
+    }
+    .footer-logo img {
+      height: 52px;
+      display: block;
+      width: auto;
+    }
+    .footer-info { font-size: .84rem; color: rgba(255,255,255,.55); line-height: 1.8; }
+    .footer-info strong { color: rgba(255,255,255,.85); }
+    .footer-info a { color: rgba(255,255,255,.65); transition: color .15s; }
+    .footer-info a:hover { color: var(--blauw); }
+
+    .demo-banner {
+      max-width: 1120px; margin: 0 auto;
+      background: rgba(247,148,29,.12);
+      border: 1px solid rgba(247,148,29,.28);
+      border-radius: var(--r-s);
+      padding: 1rem 1.5rem;
+      font-size: .82rem;
+      color: rgba(255,255,255,.7);
+      text-align: center;
+      line-height: 1.6;
+    }
+    .demo-banner strong { color: rgba(255,255,255,.9); }
+
+    /* ══════════════════════════════════════════════════════
+       RESPONSIVE — TABLET (≤ 900px)
+    ══════════════════════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .header-logo img { height: 110px; }
+      .header-nav { gap: 1.25rem; }
+      .header-nav a:not(.btn) { font-size: .85rem; }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        padding: 3.5rem 1.5rem 0;
+        gap: 2.5rem;
+      }
+      .hero-content { padding-bottom: 0; }
+      .hero-visual { justify-content: center; }
+      .hero-img-wrap { max-width: 480px; }
+      .hero-card { left: 0; }
+      .hero-bg-circle, .hero-bg-circle-2 { display: none; }
+
+      .over-ons-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .ons-badge-jaar { right: 0; }
+
+      .pijlers-grid { grid-template-columns: 1fr 1fr; }
+
+      .praktisch-grid { grid-template-columns: 1fr; }
+
+      .citaten-grid { grid-template-columns: 1fr; }
+
+      .form-raster { grid-template-columns: 1fr; }
+      .fg-vol { grid-column: 1; }
+
+      .contact-kaarten { grid-template-columns: 1fr; max-width: 380px; }
+
+      .footer-rij { flex-direction: column; gap: 1.5rem; }
+    }
+
+    /* ══════════════════════════════════════════════════════
+       RESPONSIVE — MOBIEL (≤ 600px)
+    ══════════════════════════════════════════════════════ */
+    @media (max-width: 600px) {
+      /* Header */
+      .header-inner { padding: .6rem 1rem; }
+      .header-logo img { height: 80px; }
+      .header-nav a:not(.btn) { display: none; }
+      .btn { padding: .65rem 1.2rem; font-size: .85rem; }
+
+      /* Hero */
+      .hero-inner { padding: 2.5rem 1rem 0; gap: 2rem; }
+      .hero h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
+      .hero-lead { font-size: .97rem; }
+      .hero-acties { flex-direction: column; align-items: flex-start; gap: .65rem; }
+      .hero-acties .btn { width: 100%; justify-content: center; }
+      .hero-meta { gap: .5rem; }
+      .hero-accent-tag { display: none; }
+      .hero-card { display: none; }
+
+      /* Sectie titels */
+      .sectie-kop h2 { font-size: clamp(1.6rem, 6vw, 2.2rem); }
+
+      /* Over ons */
+      .ons-badge-tijd { top: -.5rem; left: -.5rem; font-size: .72rem; padding: .5rem .9rem; }
+      .ons-badge-jaar { bottom: -.5rem; right: 0; padding: .75rem 1.1rem; }
+      .ons-badge-jaar .b-year { font-size: 1.4rem; }
+
+      /* Pijlers */
+      .pijlers-grid { grid-template-columns: 1fr; }
+      .pijler { padding: 2rem 1.5rem; }
+
+      /* Praktisch */
+      .prak-blok { padding: 1.75rem 1.25rem; }
+
+      /* Citaten */
+      .citaat { padding: 2rem 1.5rem; }
+
+      /* Formulier */
+      .formulier-wrapper { padding: 1.75rem 1.25rem; border-radius: var(--r-l); }
+      .formulier-wrapper::before,
+      .formulier-wrapper::after { display: none; }
+      .gebdat-row { grid-template-columns: 1fr 1fr 1fr; gap: .4rem; }
+      .form-acties { flex-direction: column; }
+      .btn-verstuur, .btn-herstellen { width: 100%; text-align: center; justify-content: center; }
+
+      /* Contact */
+      .contact-kaarten { grid-template-columns: 1fr; max-width: 100%; }
+      .contact-kop h2 { font-size: clamp(1.6rem, 6vw, 2.2rem); }
+
+      /* Footer */
+      .footer-rij { gap: 1.25rem; }
+      .footer-logo img { height: 38px; }
+      .demo-banner { font-size: .78rem; }
+
+      /* Algemeen padding */
+      .container { padding: 0 1rem; }
+    }
+
+    /* ══════════════════════════════════════════════════════
+       RESPONSIVE — KLEIN MOBIEL (≤ 400px)
+    ══════════════════════════════════════════════════════ */
+    @media (max-width: 400px) {
+      .header-logo img { height: 66px; }
+      .hero h1 { font-size: 1.9rem; }
+      .gebdat-row { grid-template-columns: 1fr 1fr; gap: .35rem; }
+      .gebdat-row select:nth-child(3) { grid-column: 1 / -1; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- ══════════════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════════════ -->
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="header-logo" aria-label="KC Wheermolen homepage">
+      <img src="logo.png" alt="KC Wheermolen">
+    </a>
+    <nav class="header-nav" aria-label="Hoofdnavigatie">
+      <a href="#over-ons">Over ons</a>
+      <a href="#pijlers">Onze aanpak</a>
+      <a href="#praktisch">Praktisch</a>
+      <a href="#rondleiding" class="btn btn-oranje">Vraag een rondleiding aan</a>
+    </nav>
+  </div>
+</header>
+
+
+<!-- ══════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════ -->
+<section class="hero" aria-label="Introductie">
+  <div class="hero-bg-circle" aria-hidden="true"></div>
+  <div class="hero-bg-circle-2" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    <!-- Content links -->
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div class="hero-line"></div>
+        <span>Kindcentrum · Purmerend · 0–12 jaar</span>
+      </div>
+
+      <h1>
+        Een plek<br>
+        waar jij <em>mag zijn</em><br>
+        wie je <span class="h1-oranje">bent</span>
+      </h1>
+
+      <p class="hero-lead">
+        KC Wheermolen combineert onderwijs en opvang op één warme, veilige plek — voor kinderen van 0 tot 12 jaar. Gloednieuw gebouw, vertrouwde omgeving, hart voor elk kind.
+      </p>
+
+      <div class="hero-acties">
+        <a href="#rondleiding" class="btn btn-oranje">Vraag een rondleiding aan →</a>
+        <a href="#over-ons" class="btn btn-outline">Meer over ons</a>
+      </div>
+
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <span class="meta-pil">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </span>
+          <span>Dagelijks open van <strong>7:00 – 18:30</strong></span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="meta-pil">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <span>Luitstraat 4, 1443 XA Purmerend</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="meta-pil">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <span>Opvang in samenwerking met <strong>SKOP</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual rechts -->
+    <div class="hero-visual">
+      <div class="hero-img-wrap">
+        <span class="hero-accent-tag" aria-hidden="true">
+          Vreedzame School
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        </span>
+        <div class="hero-blob-frame">
+          <img src="kcwheermolen-buiten-bso-kinderopvang-purmerend-892x702.webp"
+               alt="Het gebouw van KC Wheermolen in Purmerend"
+               loading="eager">
+        </div>
+        <div class="hero-card" aria-hidden="true">
+          <div class="hc-num">Jan '23</div>
+          <div class="hc-label">Geopend in nieuw gebouw</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wave naar 'over ons' -->
+  <div class="wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,45 C240,85 480,10 720,50 C960,88 1200,18 1440,55 L1440,90 L0,90 Z" fill="#ffffff"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     OVER ONS
+══════════════════════════════════════════════════ -->
+<section class="over-ons" id="over-ons" aria-labelledby="over-ons-kop">
+  <div class="container">
+    <div class="over-ons-grid">
+
+      <!-- Tekst links -->
+      <div class="ons-tekst reveal">
+        <div class="sectie-kop">
+          <span class="tag tag-b">Over KC Wheermolen</span>
+          <h2 id="over-ons-kop">Een kindcentrum<br>voor <em>toekomstmakers</em></h2>
+          <p>Kinderen leren wie ze zijn — en wie ze willen worden.</p>
+        </div>
+
+        <p>KC Wheermolen is een kindcentrum in het hart van Purmerend voor kinderen van 0 tot 12 jaar. Wij bieden onderwijs en opvang onder één dak, in een gloednieuw gebouw dat in <strong>januari 2023</strong> zijn deuren opende op een oude, vertrouwde plek in de wijk.</p>
+
+        <p>Als <strong>Vreedzame School</strong> geloven we dat elk kind telt en een stem heeft. We werken met het principe van <em>Wherelds</em>: verschil mag er zijn, oog voor elkaar en respect voor wie iedereen is — want iedereen doet ertoe.</p>
+
+        <p>Kinderen krijgen hier de ruimte om eigenaarschap te nemen over hun eigen leerproces. De vraag <em>"Wat wil ik leren?"</em> staat centraal. De samenwerking met SKOP zorgt voor naadloze aansluiting tussen school en opvang.</p>
+
+        <div class="waarden-chips">
+          <span class="chip chip-b">Wherelds</span>
+          <span class="chip chip-g">Vreedzame School</span>
+          <span class="chip chip-o">Eigenaarschap</span>
+          <span class="chip chip-b">Iedereen doet ertoe</span>
+          <span class="chip chip-g">SKOP opvang</span>
+          <span class="chip chip-o">0–12 jaar</span>
+        </div>
+      </div>
+
+      <!-- Visual rechts -->
+      <div class="ons-visueel reveal reveal-delay-2">
+        <span class="ons-badge-tijd" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          7:00 – 18:30 dagelijks
+        </span>
+        <div class="ons-foto">
+          <img src="Website_1.jpeg" alt="Binnenruimte van KC Wheermolen" loading="lazy">
+        </div>
+        <div class="ons-badge-jaar" aria-label="Geopend in januari 2023">
+          <span class="b-year">2023</span>
+          <span class="b-label">Nieuw gebouw</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Wave naar 'pijlers' -->
+<div class="wave" aria-hidden="true" style="background:#fff">
+  <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,35 C360,80 1080,5 1440,55 L1440,90 L0,90 Z" fill="#1B3A54"/>
+  </svg>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     PIJLERS
+══════════════════════════════════════════════════ -->
+<section class="pijlers" id="pijlers" aria-labelledby="pijlers-kop">
+  <div class="container">
+    <div class="sectie-kop reveal" style="position:relative;z-index:1">
+      <span class="tag tag-b" style="background:rgba(42,173,228,.2);color:#7DD5F5">Onze aanpak</span>
+      <h2 id="pijlers-kop">Drie pijlers,<br>één <em>fundament</em></h2>
+      <p>Alles wat we doen is geworteld in drie kernwaarden — in elk gesprek, elke les en elke dag.</p>
+    </div>
+
+    <div class="pijlers-grid">
+
+      <div class="pijler reveal reveal-delay-1" data-num="01">
+        <div class="pijler-icon pi-b" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="pijler-sub pijler-sub-b">Pijler 1</div>
+        <h3>Vertrouwen</h3>
+        <p>"Bij ons kun je zijn wie je bent." Ieder kind is welkom, ongeacht achtergrond of niveau. We zorgen voor een veilige omgeving waar kinderen zichzelf durven te zijn.</p>
+      </div>
+
+      <div class="pijler reveal reveal-delay-2" data-num="02">
+        <div class="pijler-icon pi-o" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div class="pijler-sub pijler-sub-o">Pijler 2</div>
+        <h3>Verbinden</h3>
+        <p>"Zien en gezien worden." We creëren echte verbinding — tussen kinderen, met leerkrachten en met ouders. Niemand valt buiten de boot, want iedereen doet ertoe.</p>
+      </div>
+
+      <div class="pijler reveal reveal-delay-3" data-num="03">
+        <div class="pijler-icon pi-g" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="pijler-sub pijler-sub-g">Pijler 3</div>
+        <h3>Meesterschap</h3>
+        <p>"We halen eruit wat er in zit." Elk kind heeft unieke talenten. Samen ontdekken we die — en geven we er de ruimte voor, op school én bij de opvang.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Wave naar 'praktisch' -->
+<div class="wave" aria-hidden="true" style="background:#1B3A54">
+  <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,55 C360,10 1080,80 1440,35 L1440,90 L0,90 Z" fill="#F4F8FB"/>
+  </svg>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     PRAKTISCH
+══════════════════════════════════════════════════ -->
+<section class="praktisch" id="praktisch" aria-labelledby="praktisch-kop">
+  <div class="container">
+    <div class="sectie-kop reveal">
+      <span class="tag tag-o">Praktisch</span>
+      <h2 id="praktisch-kop">Alles wat je<br>wilt weten</h2>
+      <p>Openingstijden, locatie en wat je verder van pas komt.</p>
+    </div>
+
+    <div class="praktisch-grid">
+
+      <!-- School in beeld -->
+      <div class="prak-blok school reveal reveal-delay-1">
+        <div class="prak-header">
+          <div class="prak-icon pi-blauw-licht" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div>
+            <h3>School in beeld</h3>
+            <p class="lead">Wat je bij ons vindt</p>
+          </div>
+        </div>
+        <ul class="info-lijst" aria-label="Overzicht schoolfaciliteiten">
+          <li class="info-item"><span class="info-dot id-b" aria-hidden="true"></span><span>Onderwijs &amp; opvang voor kinderen van 0–12 jaar</span></li>
+          <li class="info-item"><span class="info-dot id-o" aria-hidden="true"></span><span>Gloednieuw gebouw, geopend in januari 2023</span></li>
+          <li class="info-item"><span class="info-dot id-g" aria-hidden="true"></span><span>Vreedzame School — oog voor iedere leerling</span></li>
+          <li class="info-item"><span class="info-dot id-b" aria-hidden="true"></span><span>Opvang in samenwerking met SKOP</span></li>
+          <li class="info-item"><span class="info-dot id-n" aria-hidden="true"></span><span>Dagelijks geopend van 7:00 tot 18:30</span></li>
+        </ul>
+        <div class="prak-foto">
+          <img src="kcwheermolen-buiten-bso-kinderopvang-purmerend-892x702.webp"
+               alt="Buitenaanzicht KC Wheermolen" loading="lazy">
+        </div>
+      </div>
+
+      <!-- Locatie -->
+      <div class="prak-blok locatie reveal reveal-delay-2">
+        <div class="prak-header">
+          <div class="prak-icon pi-groen-licht" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h3>Onze locatie</h3>
+            <p class="lead">Je vindt ons hier</p>
+          </div>
+        </div>
+        <ul class="info-lijst" aria-label="Contactgegevens en openingstijden">
+          <li class="info-item"><span class="info-dot id-g" aria-hidden="true"></span><span><strong>Adres:</strong> Luitstraat 4, 1443 XA Purmerend</span></li>
+          <li class="info-item"><span class="info-dot id-b" aria-hidden="true"></span><span><strong>Telefoon:</strong> <a href="tel:0299423648" style="color:var(--blauw);font-weight:700">0299-423648</a></span></li>
+          <li class="info-item"><span class="info-dot id-o" aria-hidden="true"></span><span><strong>E-mail:</strong> <a href="mailto:administratie.kcwheermolen@opspoor.nl" style="color:var(--blauw);font-weight:700">administratie.kcwheermolen@opspoor.nl</a></span></li>
+          <li class="info-item"><span class="info-dot id-n" aria-hidden="true"></span><span><strong>Openingstijden:</strong> dagelijks 7:00 – 18:30</span></li>
+        </ul>
+        <div class="kaart-map">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#2AADE4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+          <strong>Luitstraat 4, Purmerend</strong>
+          <a href="https://maps.google.com/?q=Luitstraat+4,+1443+XA+Purmerend" target="_blank" rel="noopener noreferrer">
+            Bekijk op Google Maps →
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Wave naar 'citaten' -->
+<div class="wave" aria-hidden="true" style="background:#F4F8FB">
+  <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,30 C480,85 960,5 1440,60 L1440,90 L0,90 Z" fill="#FEF7EC"/>
+  </svg>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     CITATEN
+══════════════════════════════════════════════════ -->
+<section class="citaten" aria-labelledby="citaten-kop">
+  <div class="container">
+    <div class="sectie-kop reveal">
+      <span class="tag tag-o">Ervaringen van ouders</span>
+      <h2 id="citaten-kop">Wat ouders<br><em>zeggen</em></h2>
+      <p>Direct van de mensen die het het beste weten.</p>
+    </div>
+
+    <div class="citaten-grid">
+
+      <div class="citaat reveal reveal-delay-1">
+        <div class="sterren" aria-label="5 sterren">★★★★★</div>
+        <blockquote>
+          "Mijn kind krijgt extra hulp bij onderdelen die moeizamer verlopen. Er wordt echt naar het kind gekeken — wat heeft dit kind nodig? Dat geeft vertrouwen."
+        </blockquote>
+        <div class="citaat-by">
+          <div class="citaat-avatar ca-b" aria-hidden="true">O</div>
+          <div>
+            <div class="citaat-naam">Ouder groep 3</div>
+            <div class="citaat-rol">KC Wheermolen</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="citaat reveal reveal-delay-2">
+        <div class="sterren" aria-label="5 sterren">★★★★★</div>
+        <blockquote>
+          "Als ouder kun je altijd met je vraag en/of klacht terecht en wordt er naar je geluisterd. Er wordt serieus mee omgegaan. Dat is niet vanzelfsprekend."
+        </blockquote>
+        <div class="citaat-by">
+          <div class="citaat-avatar ca-o" aria-hidden="true">O</div>
+          <div>
+            <div class="citaat-naam">Ouder groep 5</div>
+            <div class="citaat-rol">KC Wheermolen</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Wave naar 'formulier' -->
+<div class="wave" aria-hidden="true" style="background:linear-gradient(155deg,#FEF7EC,#EDF7D6)">
+  <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,60 C360,15 1080,80 1440,30 L1440,90 L0,90 Z" fill="#ffffff"/>
+  </svg>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     RONDLEIDINGSFORMULIER
+══════════════════════════════════════════════════ -->
+<section class="formulier-sectie" id="rondleiding" aria-labelledby="formulier-kop">
+  <div class="container">
+    <div class="sectie-kop reveal">
+      <span class="tag tag-b">Rondleiding aanvragen</span>
+      <h2 id="formulier-kop">Kom zelf <em>kijken</em></h2>
+      <p>Plan een rondleiding en ervaar zelf de sfeer van KC Wheermolen.</p>
+    </div>
+
+    <div class="formulier-wrapper reveal">
+
+      <!-- Introductietekst -->
+      <div class="form-intro">
+        U wilt zich aanmelden voor een rondleiding op KC Wheermolen. Alle rondleidingen worden in het Nederlands gegeven. Vindt u dit lastig? Neem dan iemand mee die voor u kan vertalen.
+      </div>
+
+      <!-- Wachtlijst mededeling -->
+      <div class="wachtlijst-box" role="note">
+        <div class="wl-kop">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Let op: wachtlijst
+        </div>
+        <p>Vanwege de vele aanmeldingen zijn wij genoodzaakt om in meerdere leerjaren een wachtlijst te starten. In schooljaar 2026-2027 is er een wachtlijst voor groepen 4-5-6-7 en kleuters geboren in 2020, 2021, 2022 en januari t/m juni 2023. Per aanmelding wordt bekeken of we kunnen voldoen aan de ondersteuningsbehoefte.</p>
+      </div>
+
+      <!-- Het formulier -->
+      <form id="rondleiding-form" novalidate aria-label="Rondleiding aanmeldformulier">
+        <div class="form-raster">
+
+          <!-- Naam ouder(s) -->
+          <div class="form-veld">
+            <label for="naam-ouder">Naam ouder(s) <span class="ster" aria-label="verplicht">*</span></label>
+            <input type="text" id="naam-ouder" name="naam_ouder"
+                   placeholder="Voor- en achternaam" required autocomplete="name">
+          </div>
+
+          <!-- Telefoon -->
+          <div class="form-veld">
+            <label for="telefoon">Telefoon <span class="ster" aria-label="verplicht">*</span></label>
+            <input type="tel" id="telefoon" name="telefoon"
+                   placeholder="06 - 12 34 56 78" required autocomplete="tel">
+          </div>
+
+          <!-- E-mail -->
+          <div class="form-veld fg-vol">
+            <label for="email">E-mailadres <span class="ster" aria-label="verplicht">*</span></label>
+            <input type="email" id="email" name="email"
+                   placeholder="uw@emailadres.nl" required autocomplete="email">
+          </div>
+
+          <!-- Naam kind -->
+          <div class="form-veld">
+            <label for="naam-kind">Naam kind <span class="ster" aria-label="verplicht">*</span></label>
+            <input type="text" id="naam-kind" name="naam_kind"
+                   placeholder="Voornaam kind" required>
+          </div>
+
+          <!-- Geboortedatum kind -->
+          <div class="form-veld">
+            <label>Geboortedatum kind <span class="ster" aria-label="verplicht">*</span></label>
+            <div class="gebdat-row">
+              <select name="geb_dag" required aria-label="Dag van geboorte">
+                <option value="">Dag</option>
+              </select>
+              <select name="geb_maand" required aria-label="Maand van geboorte">
+                <option value="">Maand</option>
+                <option value="01">Januari</option>
+                <option value="02">Februari</option>
+                <option value="03">Maart</option>
+                <option value="04">April</option>
+                <option value="05">Mei</option>
+                <option value="06">Juni</option>
+                <option value="07">Juli</option>
+                <option value="08">Augustus</option>
+                <option value="09">September</option>
+                <option value="10">Oktober</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+              </select>
+              <select name="geb_jaar" required aria-label="Jaar van geboorte">
+                <option value="">Jaar</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Geslacht kind -->
+          <div class="form-veld fg-vol">
+            <label>Geslacht kind <span class="ster" aria-label="verplicht">*</span></label>
+            <div class="radio-rij" id="geslacht-groep" role="radiogroup" aria-label="Geslacht kind">
+              <label class="radio-opt">
+                <input type="radio" name="geslacht" value="jongen" required>
+                <span>Jongen</span>
+              </label>
+              <label class="radio-opt">
+                <input type="radio" name="geslacht" value="meisje">
+                <span>Meisje</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Kind zit nu in groep -->
+          <div class="form-veld fg-vol">
+            <label for="groep">Kind zit nu in groep <span class="ster" aria-label="verplicht">*</span></label>
+            <select id="groep" name="groep" required>
+              <option value="">Selecteer een groep</option>
+              <option value="1">Groep 1</option>
+              <option value="2">Groep 2</option>
+              <option value="3">Groep 3</option>
+              <option value="4">Groep 4</option>
+              <option value="5">Groep 5</option>
+              <option value="6">Groep 6</option>
+              <option value="7">Groep 7</option>
+              <option value="8">Groep 8</option>
+              <option value="geen">Zit nog niet op school</option>
+            </select>
+          </div>
+
+          <!-- Reden van aanvraag -->
+          <div class="form-veld fg-vol">
+            <label>Reden van aanvraag <span class="ster" aria-label="verplicht">*</span></label>
+            <div class="radio-kolom" id="reden-groep" role="radiogroup" aria-label="Reden van aanvraag">
+              <label class="radio-opt">
+                <input type="radio" name="reden" value="vierjarig" required>
+                <span>Mijn/ons kind wordt (over een tijdje) 4 jaar</span>
+              </label>
+              <label class="radio-opt">
+                <input type="radio" name="reden" value="verhuizing">
+                <span>Verhuizing</span>
+              </label>
+              <label class="radio-opt">
+                <input type="radio" name="reden" value="anders">
+                <span>Anders</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Rondleiding datum -->
+          <div class="form-veld fg-vol">
+            <label>Gewenste datum rondleiding <span class="ster" aria-label="verplicht">*</span></label>
+            <div class="radio-kolom" id="datum-groep" role="radiogroup" aria-label="Datum rondleiding">
+              <label class="radio-opt">
+                <input type="radio" name="datum" value="22-06-2026" required>
+                <span>Maandag 22 juni 2026</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Opmerkingen -->
+          <div class="form-veld fg-vol">
+            <label for="opmerkingen">
+              Opmerkingen
+              <span style="font-weight:400;opacity:.6;font-size:.8rem;margin-left:.3rem">(niet verplicht)</span>
+            </label>
+            <textarea id="opmerkingen" name="opmerkingen"
+                      placeholder="Heeft u nog vragen of bijzonderheden?"></textarea>
+          </div>
+
+        </div>
+
+        <!-- Knoppen -->
+        <div class="form-acties">
+          <button type="submit" class="btn-verstuur">Versturen</button>
+          <button type="button" class="btn-herstellen" id="reset-btn">Herstellen</button>
+        </div>
+      </form>
+
+      <!-- Succesmelding (verborgen tot na inzenden) -->
+      <div class="form-success" id="form-success" role="alert" aria-live="polite">
+        <div class="sc-icon" aria-hidden="true">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#6A9A28" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <h3>Aanmelding ontvangen!</h3>
+        <p>Dank u voor uw aanmelding voor een rondleiding bij KC Wheermolen.<br>
+           We nemen zo snel mogelijk contact met u op om de rondleiding te bevestigen.<br>
+           We kijken ernaar uit!</p>
+        <button class="btn-opnieuw" id="opnieuw-btn" type="button">Nieuwe aanmelding</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Wave naar 'contact' -->
+<div class="wave" aria-hidden="true" style="background:#fff">
+  <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,40 C480,90 960,10 1440,50 L1440,90 L0,90 Z" fill="#2AADE4"/>
+  </svg>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     CONTACT
+══════════════════════════════════════════════════ -->
+<section class="contact" aria-labelledby="contact-kop">
+  <div class="container">
+    <div class="contact-kop reveal">
+      <span class="tag tag-w">Contact</span>
+      <h2 id="contact-kop">Neem gerust contact op</h2>
+      <p>Heeft u vragen? Wij zijn er voor u.</p>
+    </div>
+    <div class="contact-kaarten">
+      <div class="ck reveal reveal-delay-1">
+        <div class="ck-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h4>Adres</h4>
+        <p>Luitstraat 4<br>1443 XA Purmerend</p>
+      </div>
+      <div class="ck reveal reveal-delay-2">
+        <div class="ck-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.4a2 2 0 0 1 1.99-2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <h4>Telefoon</h4>
+        <p><a href="tel:0299423648">0299-423648</a></p>
+      </div>
+      <div class="ck reveal reveal-delay-3">
+        <div class="ck-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <h4>E-mail</h4>
+        <p><a href="mailto:administratie.kcwheermolen@opspoor.nl" style="word-break:break-all">
+          administratie.kcwheermolen<br>@opspoor.nl
+        </a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-rij">
+    <div>
+      <div class="footer-logo">
+        <img src="logo.png" alt="KC Wheermolen">
+      </div>
+      <div class="footer-info">
+        <strong>KC Wheermolen</strong><br>
+        Kindcentrum voor onderwijs & opvang
+      </div>
+    </div>
+    <div class="footer-info">
+      Luitstraat 4, 1443 XA Purmerend<br>
+      <a href="tel:0299423648">0299-423648</a><br>
+      <a href="mailto:administratie.kcwheermolen@opspoor.nl">administratie.kcwheermolen@opspoor.nl</a>
+    </div>
+    <div class="footer-info">
+      Dagelijks 7:00 – 18:30<br>
+      In samenwerking met SKOP<br>
+      Kinderen van 0–12 jaar
+    </div>
+  </div>
+  <div class="demo-banner">
+    <strong>Dit is een gratis demo.</strong> De volledige website inclusief nieuwspagina, schoolgids en mobiele versie wordt opgeleverd na akkoord.
+    Interesse? Neem contact op met <strong>Brand-On</strong>.
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════ -->
+<script>
+  /* ── Dropdown vullen: dag & jaar ── */
+  document.querySelectorAll('select[name="geb_dag"]').forEach(sel => {
+    for (let d = 1; d <= 31; d++) {
+      const o = document.createElement('option');
+      o.value = String(d).padStart(2, '0');
+      o.textContent = String(d).padStart(2, '0');
+      sel.appendChild(o);
+    }
+  });
+  document.querySelectorAll('select[name="geb_jaar"]').forEach(sel => {
+    for (let y = 2025; y >= 2013; y--) {
+      const o = document.createElement('option');
+      o.value = y;
+      o.textContent = y;
+      sel.appendChild(o);
+    }
+  });
+
+  /* ── Scroll-reveal via IntersectionObserver ── */
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* ── Formulier validatie & inzenden ── */
+  const form    = document.getElementById('rondleiding-form');
+  const success = document.getElementById('form-success');
+
+  function markFout(el) {
+    el.classList.add('fout');
+    el.addEventListener('input', () => el.classList.remove('fout'), { once: true });
+    el.addEventListener('change', () => el.classList.remove('fout'), { once: true });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    let geldig = true;
+
+    /* Tekst / email / tel / select velden */
+    const verplicht = form.querySelectorAll('input[required]:not([type="radio"]), select[required]');
+    verplicht.forEach(el => {
+      if (!el.value.trim()) { markFout(el); geldig = false; }
+    });
+
+    /* Geboortedatum (drie separate selects) */
+    ['geb_dag', 'geb_maand', 'geb_jaar'].forEach(name => {
+      const el = form.querySelector(`select[name="${name}"]`);
+      if (el && !el.value) { markFout(el); geldig = false; }
+    });
+
+    /* Radio-groepen */
+    ['geslacht', 'reden', 'datum'].forEach(name => {
+      const gekozen = form.querySelector(`input[name="${name}"]:checked`);
+      if (!gekozen) {
+        geldig = false;
+        form.querySelectorAll(`input[name="${name}"]`).forEach(rb => {
+          rb.closest('.radio-opt').classList.add('fout-radio');
+          rb.addEventListener('change', () => {
+            form.querySelectorAll(`input[name="${name}"]`).forEach(r =>
+              r.closest('.radio-opt').classList.remove('fout-radio')
+            );
+          }, { once: true });
+        });
+      }
+    });
+
+    if (!geldig) {
+      /* Scroll naar eerste fout */
+      const eerste = form.querySelector('.fout, .fout-radio');
+      if (eerste) eerste.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    /* Succes */
+    form.style.display = 'none';
+    success.style.display = 'block';
+    success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  /* ── Herstellen-knop ── */
+  document.getElementById('reset-btn').addEventListener('click', () => {
+    form.reset();
+    form.querySelectorAll('.fout').forEach(el => el.classList.remove('fout'));
+    form.querySelectorAll('.fout-radio').forEach(el => el.classList.remove('fout-radio'));
+  });
+
+  /* ── Opnieuw-knop in succesmelding ── */
+  document.getElementById('opnieuw-btn').addEventListener('click', () => {
+    form.reset();
+    form.querySelectorAll('.fout').forEach(el => el.classList.remove('fout'));
+    form.querySelectorAll('.fout-radio').forEach(el => el.classList.remove('fout-radio'));
+    success.style.display = 'none';
+    form.style.display = 'block';
+    document.getElementById('rondleiding').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+
+</body>
+</html>
